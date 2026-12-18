@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A bold typographic weather app concept for San Juan, Puerto Rico, written in Puerto Rican slang. Each hour is a full screen with a soft grainy pastel gradient, a colorful animated weather icon, a huge headline with one word set in a light weight, each hour named after a Puerto Rican ritual like cafecito, piragua, dominó or la novela, and a white bottom card listing today's hours with their Puerto Rican rituals, with colorful icons and temperatures. Tap a headline for another slang line. Evening hours turn into a dark starry night with a night-mode card. As you change hours the text slides at different speeds and the new screen's words rise into place. Swipe or tap an hour to move through the day from Saharan dust in the morning to a night made for hanging out.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700;800&display=swap">
-<style>:root{--rr:54px;--sb:10px}@media(min-width:600px){:root{--rr:50px}}
+<style>:root{--rr:54px;--sb:10px}@media(min-width:600px){:root{--rr:30px}}
 :root{--line:rgba(17,18,22,.55);color-scheme:light dark;--page:light-dark(#e4e7ec,#121317);--ink:#111216;--mute:#5d6068}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -185,7 +185,7 @@ h2.swap{opacity:0!important}
 h2{font-size:clamp(60px,min(7.4vw,10.5vh),128px);max-width:8.6em;margin-top:clamp(18px,2.4vh,28px)}
 .scr.t3 h2{font-size:clamp(46px,min(5.8vw,8.5vh),100px)}
 .sub{font-size:clamp(15px,1.35vw,20px);margin-top:clamp(14px,2vh,22px)}
-.sheet{left:50%;right:auto;width:min(1000px,calc(100% - 48px));translate:-50% 0}
+.sheet{left:calc(var(--px) - 12px);right:calc(var(--px) - 12px)}
 #hrs{--n:7}#ld{top:22%}
 }
 @media(min-width:600px) and (max-height:760px){.temp b{font-size:clamp(64px,min(11vw,14vh),130px)}h2{font-size:clamp(44px,min(7vw,9vh),100px)}}
