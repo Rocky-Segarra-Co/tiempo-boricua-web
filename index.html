@@ -262,9 +262,9 @@ const G={
  wind:'radial-gradient(60% 45% at 70% 40%,#7fd6dc,transparent 70%),radial-gradient(55% 40% at 25% 70%,#bfeee3,transparent 70%),#edf2f3',
  cloud:'radial-gradient(60% 45% at 65% 45%,#b9c0d4,transparent 70%),radial-gradient(55% 40% at 25% 70%,#dcdce8,transparent 70%),#eef0f3',
  rain:'radial-gradient(55% 50% at 72% 45%,#5b8fd9,transparent 70%),radial-gradient(50% 40% at 30% 70%,#c9dcf4,transparent 70%),radial-gradient(40% 30% at 20% 20%,#f3c9a8,transparent 70%),#eef0f3',
- storm:'radial-gradient(60% 50% at 70% 38%,#3d3384,transparent 70%),radial-gradient(55% 45% at 22% 72%,#1d3a72,transparent 70%),#0c0f24',
+ storm:'radial-gradient(45% 38% at 70% 30%,#2e2570,transparent 70%),radial-gradient(40% 32% at 22% 78%,#141a3c,transparent 70%),#050508',
  stormd:'radial-gradient(60% 50% at 70% 38%,#8e97c9,transparent 70%),radial-gradient(55% 45% at 22% 72%,#7f9cc8,transparent 70%),radial-gradient(40% 30% at 25% 18%,#d7c9ee,transparent 70%),#dfe2ea',
- night:'radial-gradient(55% 45% at 75% 28%,#4b3b93,transparent 70%),radial-gradient(50% 40% at 20% 75%,#28205e,transparent 70%),radial-gradient(30% 22% at 82% 88%,#6a3f7c,transparent 70%),#0a0c1f'};
+ night:'radial-gradient(42% 34% at 76% 24%,#3a2c80,transparent 70%),radial-gradient(38% 30% at 18% 80%,#1b1442,transparent 70%),radial-gradient(24% 18% at 84% 90%,#4f2a66,transparent 70%),#050507'};
 const AC={calima:['#d08a4a','#b8643a'],sun:['#f0a03c','#e0603f'],wind:['#2bb3bd','#3d8fe0'],cloud:['#8792b0','#6f7ba6'],rain:['#3d8fe0','#2a5fc4'],storm:['#a79cff','#f2a93b'],night:['#b9a8ff','#ff9fd0']};
 function nw(t){return String(t).replace(/\s+(\S+)\s*$/,'\u00a0$1')}
 const ACX=o=>o.c==='storm'&&!o.d?['#5b4fd1','#c9791a']:AC[o.c];const GG=o=>o.d&&o.c==='rain'?G.night:o.c==='storm'&&!o.d?G.stormd:G[o.c];
