@@ -333,7 +333,7 @@ const G={
 const AC={calima:['#d08a4a','#b8643a'],sun:['#f0a03c','#e0603f'],wind:['#2bb3bd','#3d8fe0'],cloud:['#8792b0','#6f7ba6'],rain:['#3d8fe0','#2a5fc4'],storm:['#a79cff','#f2a93b'],night:['#b9a8ff','#ff9fd0']};
 function nw(t){return String(t).replace(/\s+(\S+)\s*$/,'\u00a0$1')}
 const ACX=o=>o.c==='storm'&&!o.d?['#5b4fd1','#c9791a']:AC[o.c];const GG=o=>o.d&&o.c==='rain'?G.night:o.c==='storm'&&!o.d?G.stormd:G[o.c];
-const K='currentColor',Y='#f2a93b',W='#3d8fe0';
+const K='currentColor',Y='#f2a93b',W='#3d8fe0',M='#9d8bff';
 const st=(c,w=3)=>`fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
 const CP='M14 36h20a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0 1 18z',CP2=CP.replace('M14 36','M14 30');
 const drop=(x,y,d)=>`<path class="drop" style="animation-delay:${d}s" d="M${x} ${y}l-2 5" ${st(W)}/>`;
@@ -350,7 +350,7 @@ function MOONF(){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14),p=(((Date.n
  const cx=22,cy=26,r=14,rx=(r*Math.abs(Math.cos(2*Math.PI*p))).toFixed(2),wax=p<.5,cres=p<.25||p>.75,full=Math.abs(p-.5)<.02,nw=p<.02||p>.98;
  const lit=wax?`M${cx} ${cy-r}A${r} ${r} 0 0 1 ${cx} ${cy+r}A${rx} ${r} 0 0 ${cres?0:1} ${cx} ${cy-r}Z`:`M${cx} ${cy-r}A${r} ${r} 0 0 0 ${cx} ${cy+r}A${rx} ${r} 0 0 ${cres?1:0} ${cx} ${cy-r}Z`;
  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${K}" fill-opacity=".14" ${st(K,2.6)}/>`+(nw?'':full?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${K}"/>`:`<path d="${lit}" fill="${K}"/>`)}
-const TW=`<path class="tw" d="M39 6v6M36 9h6" ${st(Y,2.4)}/><path class="tw" style="animation-delay:-.8s" d="M44 18v4M42 20h4" ${st(Y,2.2)}/>`;
+const TW=`<path class="tw" d="M39 6v6M36 9h6" ${st(M,2.4)}/><path class="tw" style="animation-delay:-.8s" d="M44 18v4M42 20h4" ${st(M,2.2)}/>`;
 const J={
  calima:`<circle class="bob" cx="24" cy="16" r="7" ${st(Y)}/><path class="haze" d="M10 29h26" ${st(K)}/><path class="haze" style="animation-delay:-1s" d="M6 36h34" ${st(K)}/><path class="haze" style="animation-delay:-2s" d="M12 43h24" ${st(K)}/>`,
  sun:`<path class="spin" d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5" ${st(Y)}/><circle class="pulse" cx="24" cy="24" r="8.5" ${st(Y)}/>`,
@@ -361,10 +361,10 @@ const J={
  night:`<g class="rock">${MOON()}</g>${TW}`};
 const JT=c=>c==='night'?`<g class="rock">${MOONF()}</g>${TW}`:J[c];
 const NCF='style="fill:var(--ncf,#26284a)" fill-opacity=".92"';
-const NI=(w,M)=>w==='cloud'?`<g class="rock"><g style="transform-box:view-box;transform-origin:0 0" transform="translate(14 -4) scale(.62)">${M()}</g></g><path class="bob" d="${CP}" ${NCF} stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="tw" d="M8 8v4M6 10h4" ${st(Y,2)}/>`
+const NI=(w,M)=>w==='cloud'?`<g class="rock"><g style="transform-box:view-box;transform-origin:0 0" transform="translate(14 -4) scale(.62)">${M()}</g></g><path class="bob" d="${CP}" ${NCF} stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="tw" d="M8 8v4M6 10h4" ${st(M,2)}/>`
  :w==='wind'?`<g class="rock"><g style="transform-box:view-box;transform-origin:0 0" transform="translate(-2 -6) scale(.55)">${M()}</g></g><g transform="translate(0 8)">${J.wind}</g>`
  :w==='calima'?`<g class="rock"><g style="transform-box:view-box;transform-origin:0 0" transform="translate(10.8 -1.6) scale(.6)">${M()}</g></g><path class="haze" d="M10 31h26" ${st(K)}/><path class="haze" style="animation-delay:-1s" d="M6 38h34" ${st(K)}/><path class="haze" style="animation-delay:-2s" d="M12 45h24" ${st(K)}/>`:null;
-const CR=(x,y)=>`<path class="bob" style="transform-box:view-box;transform-origin:0 0" transform="translate(${x} ${y}) scale(.62)" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" ${st(Y,4.8)}/>`;
+const CR=(x,y)=>`<path class="bob" style="transform-box:view-box;transform-origin:0 0" transform="translate(${x} ${y}) scale(.62)" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" ${st(M,4.8)}/>`;
 const NT={cloud:()=>CR(3,2)+`<path class="bob" d="${CP}" ${st(K)}/>`,wind:()=>CR(26,-1)+`<g transform="translate(0 6)"><path class="gust" d="M6 18h18" ${st(W)}/><path class="gust" style="animation-delay:-.8s" d="M6 26h32a6 6 0 1 1-6 6" ${st(K)}/><path class="gust" style="animation-delay:-1.6s" d="M6 34h18" ${st(W)}/></g>`,calima:()=>CR(16.5,5.5)+`<path class="haze" d="M10 29h26" ${st(K)}/><path class="haze" style="animation-delay:-1s" d="M6 36h34" ${st(K)}/><path class="haze" style="animation-delay:-2s" d="M12 43h24" ${st(K)}/>`};
 const IC=o=>o.c==='night'&&o.w?NI(o.w,MOON):J[o.c],ICT=o=>o.c==='night'&&o.w&&NT[o.w]?NT[o.w]():JT(o.c);
 const NFX=o=>o.c==='night'&&o.w&&FX[o.w]?`<div class="fx ${o.w} nfx">${o.w==='wind'?FX.wind().replace(/<s [\s\S]*$/,''):FX[o.w]()}</div>`:'';
