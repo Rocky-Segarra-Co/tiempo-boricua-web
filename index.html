@@ -26,15 +26,15 @@ body{margin:0;background:var(--page);font:16px/1.45 "Inter Tight",system-ui,sans
 .fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .fx i{position:absolute;display:block}
 .fx.rain i{top:-20%;width:1.5px;height:70px;background:linear-gradient(transparent,rgba(255,255,255,.75));border-radius:2px;transform:rotate(12deg);animation:fall var(--t) linear infinite;animation-delay:var(--dl)}
-@keyframes fall{to{translate:-90px 140vh}}
+@keyframes fall{to{translate:-90px calc(140 * var(--uvh,1vh))}}
 .fx.storm i{background:linear-gradient(transparent,rgba(200,205,255,.55))}.layer:not(.nt) .fx.storm i{background:linear-gradient(transparent,rgba(70,80,150,.45))}
 .fx.wind i{height:1.5px;width:120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);border-radius:2px;left:-40%;animation:gust var(--t) ease-in-out infinite;animation-delay:var(--dl)}
-@keyframes gust{0%{translate:0 0;opacity:0}15%{opacity:1}100%{translate:180vw -40px;opacity:0}}
+@keyframes gust{0%{translate:0 0;opacity:0}15%{opacity:1}100%{translate:calc(180 * var(--uvw,1vw)) -40px;opacity:0}}
 .fx.nfx.cloud i{filter:blur(var(--b)) brightness(.55) saturate(.6)}.fx.nfx.cloud{opacity:.55}:root{--ncf:#26284a}#hrs{--ncf:#fff}.app.night #hrs{--ncf:#26284a}.fx.nfx.wind{opacity:.5}.fx.nfx.calima{opacity:.6}
 .fx.cloud i{left:0;width:var(--w);aspect-ratio:2.6/1;opacity:var(--o);filter:blur(var(--b));
  background:radial-gradient(circle at 28% 66%,#fff 0 24%,transparent 25%),radial-gradient(circle at 46% 46%,#fff 0 31%,transparent 32%),radial-gradient(circle at 66% 56%,#fff 0 26%,transparent 27%),radial-gradient(circle at 80% 70%,#fff 0 17%,transparent 18%),radial-gradient(60% 34% at 54% 76%,#fff 0 98%,transparent 100%);
  animation:float var(--t) linear infinite,bobc 9s ease-in-out infinite alternate;animation-delay:var(--dl),var(--dl)}
-@keyframes float{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw + 10%))}}
+@keyframes float{from{transform:translateX(-110%)}to{transform:translateX(calc(calc(100 * var(--uvw,1vw)) + 10%))}}
 
 @keyframes bobc{to{translate:0 10px}}
 .fx.sun .sway{position:absolute;top:-6%;right:-18%;width:115%;aspect-ratio:1;transform-origin:100% 0;animation:sway 7s ease-in-out infinite alternate;filter:blur(5px)}
@@ -49,7 +49,7 @@ body{margin:0;background:var(--page);font:16px/1.45 "Inter Tight",system-ui,sans
 @keyframes shoot{0%,88%{opacity:0;translate:0 0}90%{opacity:1}97%,100%{opacity:0;translate:-220px 100px}}
 .fx s{position:absolute;left:-12%;width:var(--s);aspect-ratio:1;animation:blow var(--t) linear infinite;animation-delay:var(--dl);filter:var(--f,none);opacity:var(--o,1)}
 .fx s svg{width:100%;height:100%;display:block;animation:flip var(--ft) ease-in-out infinite alternate;animation-delay:var(--dl)}
-@keyframes blow{0%{translate:0 0;rotate:0deg}25%{translate:32vw -40px;rotate:140deg}50%{translate:62vw 25px;rotate:250deg}75%{translate:92vw -25px;rotate:400deg}100%{translate:130vw 15px;rotate:520deg}}
+@keyframes blow{0%{translate:0 0;rotate:0deg}25%{translate:calc(32 * var(--uvw,1vw)) -40px;rotate:140deg}50%{translate:calc(62 * var(--uvw,1vw)) 25px;rotate:250deg}75%{translate:calc(92 * var(--uvw,1vw)) -25px;rotate:400deg}100%{translate:calc(130 * var(--uvw,1vw)) 15px;rotate:520deg}}
 @keyframes flip{0%{transform:rotateX(0) scaleX(1)}50%{transform:rotateX(60deg) scaleX(.3)}100%{transform:rotateX(0) scaleX(-1)}}
 @media(prefers-reduced-motion:reduce){.bg2,.fx i,.fx s,.fx s svg,.fx .sway{animation:none!important}.fx{display:none}}
 .grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.32;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -81,13 +81,13 @@ body{margin:0;background:var(--page);font:16px/1.45 "Inter Tight",system-ui,sans
 .where b{display:block;font-size:30px;font-weight:500;letter-spacing:-.02em}
 .temp{margin-top:auto;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1}
 .temp .dg{font-size:.36em;vertical-align:top;line-height:1;position:relative;top:.12em;margin-left:.08em;letter-spacing:0;font-weight:500}.temp .dg .u{margin-left:.02em}
-.temp b{display:block;font-size:clamp(60px,19vw,86px);font-weight:400;letter-spacing:-.045em;line-height:.9;margin:4px 0 0 -3px}
+.temp b{display:block;font-size:clamp(60px,calc(19 * var(--uvw,1vw)),86px);font-weight:400;letter-spacing:-.045em;line-height:.9;margin:4px 0 0 -3px}
 .temp b{background:linear-gradient(100deg,var(--ink) 0 30%,var(--ac) 45%,var(--ac2) 55%,var(--ink) 70%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 7s ease-in-out infinite alternate}
 @keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
 
 
 
-h2{cursor:pointer;transition:opacity .18s,transform .18s;outline:none;margin:18px 0 0;font-weight:800;font-size:clamp(44px,13.4vw,60px);line-height:.98;letter-spacing:-.035em}
+h2{cursor:pointer;transition:opacity .18s,transform .18s;outline:none;margin:18px 0 0;font-weight:800;font-size:clamp(44px,calc(13.4 * var(--uvw,1vw)),60px);line-height:.98;letter-spacing:-.035em}
 h2 i{font-style:normal;color:var(--ink);font-weight:300}
 h2 i{background:linear-gradient(100deg,var(--ink) 0 30%,var(--ac) 45%,var(--ac2) 55%,var(--ink) 70%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 7s -3s ease-in-out infinite alternate;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .temp b,h2 i{animation:none!important;will-change:background-position}
@@ -133,7 +133,7 @@ h2{text-wrap:balance}.sub{text-wrap:pretty}h2 .nw{white-space:nowrap}
 .app.night #pick .pk{background:linear-gradient(160deg,rgba(60,58,110,.55),rgba(20,22,48,.45));box-shadow:0 24px 50px -16px rgba(0,0,0,.6)}
 .app.night #pick .pk button:hover,.app.night #pick .pk button:focus-visible,.app.night #pick .pk button[aria-pressed=true]{background:rgba(255,255,255,.12)}
 .app.night #pick .pk small,.app.night #pick .pk h3{color:rgba(244,241,255,.62)}.app.night #hrs .now span{color:#ff6b7d}
-@media(max-height:760px){:root{--sheet:196px}.sheet p{display:none}.scr{padding-bottom:calc(var(--sheet) + var(--sb) + 10px)}.temp{font-size:17px}.temp b{font-size:clamp(52px,16vw,68px)}h2{font-size:clamp(38px,11.5vw,50px);margin-top:12px}.sub{margin-top:10px}}
+@media(max-height:760px){:root{--sheet:196px}.sheet p{display:none}.scr{padding-bottom:calc(var(--sheet) + var(--sb) + 10px)}.temp{font-size:17px}.temp b{font-size:clamp(52px,calc(16 * var(--uvw,1vw)),68px)}h2{font-size:clamp(38px,calc(11.5 * var(--uvw,1vw)),50px);margin-top:12px}.sub{margin-top:10px}}
 h2.swap{opacity:0;transform:translateY(8px)}h2:focus-visible{box-shadow:0 0 0 2px var(--ink);border-radius:6px}
 /* hour change motion */
 .scr{--p:0;--a:0}
@@ -142,7 +142,7 @@ h2.swap{opacity:0;transform:translateY(8px)}h2:focus-visible{box-shadow:0 0 0 2p
 .enter :is(.top,.temp,h2,.sub),h2.win{animation:fade .5s cubic-bezier(.2,0,.2,1) backwards}
 @keyframes fade{from{opacity:0}}.app.xf .scr.enter :is(.top,.temp,h2,.sub){opacity:0!important;transition:opacity .17s ease-out}#sky.skyx>*{transition:opacity .8s cubic-bezier(.3,0,.2,1)}#sky.skyx>.off{visibility:visible}
 h2.swap{opacity:0!important}
-.t1 .sub{display:none}.scr.t3 h2{font-size:clamp(34px,10vw,44px)}
+.t1 .sub{display:none}.scr.t3 h2{font-size:clamp(34px,calc(10 * var(--uvw,1vw)),44px)}
 @media(prefers-reduced-motion:reduce){.enter *{animation:none!important}.scr *{translate:none!important;rotate:none!important}.bg,svg.ic *,.stars i,.zap{animation:none!important}}
 .city{position:absolute;z-index:7;top:max(22px,env(safe-area-inset-top));right:18px;font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#121317;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;border-radius:99px;padding:8px 12px 8px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 6px 18px -10px rgba(20,24,40,.4);transition:background .4s,color .4s}
 .city svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7;transition:transform .25s}
@@ -176,40 +176,40 @@ h2.swap{opacity:0!important}
 #hrs{--n:4}#hrs button{flex-basis:calc((100% - (var(--n) - 1)*4px)/var(--n))}
 .fx.cloud i{width:min(var(--w),900px)}.fx.sun .sway{width:min(115%,820px)}
 @media(min-width:600px){
-:root{--sb:24px;--px:clamp(26px,6vw,96px);--py:clamp(28px,4.5vh,56px)}
+:root{--sb:24px;--px:clamp(26px,calc(6 * var(--uvw,1vw)),96px);--py:clamp(28px,calc(4.5 * var(--uvh,1vh)),56px)}
 .scr{padding:var(--py) var(--px) 26px;padding-bottom:calc(var(--sheet) + var(--sb) + 28px)}
-.top svg{width:clamp(84px,9vw,120px);height:clamp(84px,9vw,120px)}
+.top svg{width:clamp(84px,calc(9 * var(--uvw,1vw)),120px);height:clamp(84px,calc(9 * var(--uvw,1vw)),120px)}
 .city,.pk{right:calc(var(--px) - 8px)}.city{top:max(var(--py),env(safe-area-inset-top));font-size:16px;padding:10px 14px 10px 12px}
 .pk{top:calc(max(var(--py),env(safe-area-inset-top)) + 54px)}
-.temp{font-size:clamp(18px,1.7vw,24px)}
-.temp b{font-size:clamp(86px,min(11vw,16vh),160px);margin-top:6px}
-h2{font-size:clamp(60px,min(7.4vw,10.5vh),128px);max-width:8.6em;margin-top:clamp(18px,2.4vh,28px)}
-.scr.t3 h2{font-size:clamp(46px,min(5.8vw,8.5vh),100px)}
-.sub{font-size:clamp(15px,1.35vw,20px);margin-top:clamp(14px,2vh,22px)}
+.temp{font-size:clamp(18px,calc(1.7 * var(--uvw,1vw)),24px)}
+.temp b{font-size:clamp(86px,min(calc(11 * var(--uvw,1vw)),calc(16 * var(--uvh,1vh))),160px);margin-top:6px}
+h2{font-size:clamp(60px,min(calc(7.4 * var(--uvw,1vw)),calc(10.5 * var(--uvh,1vh))),128px);max-width:8.6em;margin-top:clamp(18px,calc(2.4 * var(--uvh,1vh)),28px)}
+.scr.t3 h2{font-size:clamp(46px,min(calc(5.8 * var(--uvw,1vw)),calc(8.5 * var(--uvh,1vh))),100px)}
+.sub{font-size:clamp(15px,calc(1.35 * var(--uvw,1vw)),20px);margin-top:clamp(14px,calc(2 * var(--uvh,1vh)),22px)}
 .sheet{left:calc(var(--px) - 12px);right:calc(var(--px) - 12px)}
 #hrs{--n:7}#ld{top:22%}
 }
-@media(min-width:600px) and (max-height:760px){.temp b{font-size:clamp(64px,min(11vw,14vh),130px)}h2{font-size:clamp(44px,min(7vw,9vh),100px)}}
+@media(min-width:600px) and (max-height:760px){.temp b{font-size:clamp(64px,min(calc(11 * var(--uvw,1vw)),calc(14 * var(--uvh,1vh))),130px)}h2{font-size:clamp(44px,min(calc(7 * var(--uvw,1vw)),calc(9 * var(--uvh,1vh))),100px)}}
 
 /* tablet/desktop: page in thirds — icon + town, temp + title, tiles */
 @media(min-width:600px){
-:root{--sheet:calc((100dvh - var(--sb))/3)}
-.sheet{display:flex;flex-direction:column;padding:clamp(20px,3vh,34px) 0 clamp(6px,1.2vh,14px)}
-.sheet h3{font-size:clamp(20px,2.6vh,28px)}.sheet p{font-size:clamp(13px,1.6vh,16px)}
-#hrs{flex:1;align-items:stretch;padding:clamp(10px,1.8vh,20px) 12px 12px}
-#hrs button{gap:clamp(2px,.6vh,8px)}
-#hrs svg{width:clamp(48px,7vh,92px);height:clamp(48px,7vh,92px)}
-#hrs .now svg.ic{width:clamp(58px,8.4vh,108px);height:clamp(58px,8.4vh,108px)}
-#hrs span{font-size:clamp(13px,1.8vh,19px)}#hrs .now span{font-size:clamp(15px,2.1vh,22px)}
-#hrs .lt{font-size:clamp(12px,1.6vh,17px)}
-#hrs b{font-size:clamp(34px,5.4vh,64px)}#hrs b sup{font-size:.44em}
-.temp b{font-size:clamp(72px,min(11vw,13vh),150px)}
-h2{font-size:clamp(50px,min(7.4vw,9vh),120px)}
+:root{--sheet:calc((calc(100 * var(--udvh,1dvh)) - var(--sb))/3)}
+.sheet{display:flex;flex-direction:column;padding:clamp(20px,calc(3 * var(--uvh,1vh)),34px) 0 clamp(6px,calc(1.2 * var(--uvh,1vh)),14px)}
+.sheet h3{font-size:clamp(20px,calc(2.6 * var(--uvh,1vh)),28px)}.sheet p{font-size:clamp(13px,calc(1.6 * var(--uvh,1vh)),16px)}
+#hrs{flex:1;align-items:stretch;padding:clamp(10px,calc(1.8 * var(--uvh,1vh)),20px) 12px 12px}
+#hrs button{gap:clamp(2px,calc(.6 * var(--uvh,1vh)),8px)}
+#hrs svg{width:clamp(48px,calc(7 * var(--uvh,1vh)),92px);height:clamp(48px,calc(7 * var(--uvh,1vh)),92px)}
+#hrs .now svg.ic{width:clamp(58px,calc(8.4 * var(--uvh,1vh)),108px);height:clamp(58px,calc(8.4 * var(--uvh,1vh)),108px)}
+#hrs span{font-size:clamp(13px,calc(1.8 * var(--uvh,1vh)),19px)}#hrs .now span{font-size:clamp(15px,calc(2.1 * var(--uvh,1vh)),22px)}
+#hrs .lt{font-size:clamp(12px,calc(1.6 * var(--uvh,1vh)),17px)}
+#hrs b{font-size:clamp(34px,calc(5.4 * var(--uvh,1vh)),64px)}#hrs b sup{font-size:.44em}
+.temp b{font-size:clamp(72px,min(calc(11 * var(--uvw,1vw)),calc(13 * var(--uvh,1vh))),150px)}
+h2{font-size:clamp(50px,min(calc(7.4 * var(--uvw,1vw)),calc(9 * var(--uvh,1vh))),120px)}
 }
 
 /* desktop: one even margin on every side */
 @media(min-width:600px){
-:root{--pad:clamp(24px,3.6vw,56px);--px:var(--pad);--py:var(--pad);--sb:var(--pad)}
+:root{--pad:clamp(24px,calc(3.6 * var(--uvw,1vw)),56px);--px:var(--pad);--py:var(--pad);--sb:var(--pad)}
 .sheet{left:var(--pad);right:var(--pad)}
 .city,.pk{right:var(--pad)}.city{top:max(var(--pad),env(safe-area-inset-top))}
 .top svg{margin:0}
@@ -265,7 +265,7 @@ h2{font-size:clamp(50px,min(7.4vw,9vh),120px)}
 
 /* desktop: center everything in one 1000px container */
 @media(min-width:600px){
-:root{--cx:max(var(--pad),calc((100vw - 1000px)/2))}
+:root{--cx:max(var(--pad),calc((calc(100 * var(--uvw,1vw)) - 1000px)/2))}
 .scr{padding-left:var(--cx);padding-right:var(--cx)}
 .city,.pk{right:var(--cx)}
 #ld{left:var(--cx);right:var(--cx)}
@@ -648,4 +648,5 @@ document.querySelectorAll('.temp b').forEach(el=>el.style.backgroundPosition=a);
 document.querySelectorAll('h2 i').forEach(el=>el.style.backgroundPosition=b);}
 requestAnimationFrame(f)})();
 </script>
+<script>{const ap=document.querySelector('.app');const z=()=>{const w=innerWidth,h=innerHeight,k=(w>=1600&&h>=950)?Math.min(w/1440,h/900):1;const r=document.documentElement.style;ap.style.zoom=k===1?'':k;ap.style.width=k===1?'':(w/k)+'px';ap.style.height=k===1?'':(h/k)+'px';if(k===1){r.removeProperty('--uvw');r.removeProperty('--uvh');r.removeProperty('--udvh')}else{r.setProperty('--uvw',w/k/100+'px');r.setProperty('--uvh',h/k/100+'px');r.setProperty('--udvh',h/k/100+'px')}};z();addEventListener('resize',z)}</script>
 </body></html>
