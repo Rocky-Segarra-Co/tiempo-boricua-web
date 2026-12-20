@@ -33,7 +33,7 @@ body{margin:0;background:var(--page);font:16px/1.45 "Inter Tight",system-ui,sans
 @keyframes gust{0%{translate:0 0;opacity:0}15%{opacity:1}100%{translate:calc(180 * var(--uvw,1vw)) -40px;opacity:0}}
 .fx.nfx.cloud i{filter:blur(var(--b)) brightness(.55) saturate(.6)}.fx.nfx.cloud{opacity:.55}:root{--ncf:#26284a}#hrs{--ncf:#fff}.app.night #hrs{--ncf:#26284a}.fx.nfx.wind{opacity:.5}.fx.nfx.calima{opacity:.6}
 .fx.cloud i{left:0;width:var(--w);aspect-ratio:2.6/1;opacity:var(--o);filter:blur(var(--b));
- background:radial-gradient(circle at 28% 66%,#fff 0 24%,transparent 25%),radial-gradient(circle at 46% 46%,#fff 0 31%,transparent 32%),radial-gradient(circle at 66% 56%,#fff 0 26%,transparent 27%),radial-gradient(circle at 80% 70%,#fff 0 17%,transparent 18%),radial-gradient(60% 34% at 54% 76%,#fff 0 98%,transparent 100%);
+ background:radial-gradient(15.4% 40% at 46% 44%,#fff 0 97%,transparent 100%),radial-gradient(11.5% 30% at 28% 60%,#fff 0 97%,transparent 100%),radial-gradient(12.7% 33% at 66% 52%,#fff 0 97%,transparent 100%),radial-gradient(9.2% 24% at 81% 66%,#fff 0 97%,transparent 100%),radial-gradient(7.7% 20% at 20% 74%,#fff 0 97%,transparent 100%),radial-gradient(10.0% 26% at 36% 70%,#fff 0 97%,transparent 100%),radial-gradient(10.0% 26% at 55% 70%,#fff 0 97%,transparent 100%),radial-gradient(8.5% 22% at 72% 74%,#fff 0 97%,transparent 100%),radial-gradient(5.8% 15% at 87% 76%,#fff 0 97%,transparent 100%);
  animation:float var(--t) linear infinite,bobc 9s ease-in-out infinite alternate;animation-delay:var(--dl),var(--dl)}
 @keyframes float{from{transform:translateX(-110%)}to{transform:translateX(calc(calc(100 * var(--uvw,1vw)) + 10%))}}
 
@@ -341,7 +341,7 @@ function nw(t){return String(t).replace(/\s+(\S+)\s*$/,'\u00a0$1')}
 const ACX=o=>o.c==='storm'&&!o.d?['#5b4fd1','#c9791a']:AC[o.c];const GG=o=>o.d&&o.c==='rain'?G.night:o.c==='storm'&&!o.d?G.stormd:G[o.c];
 const K='currentColor',Y='#f2a93b',W='#3d8fe0',M='#9d8bff';
 const st=(c,w=3)=>`fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
-const CP='M14 36h20a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0 1 18z',CP2=CP.replace('M14 36','M14 30');
+const CP='M13.5 36a6 6 0 0 1-2-11.7 9 9 0 0 1 9.5-8.1 10.5 10.5 0 0 1 16.3 2.9 7.4 7.4 0 0 1 1.9 14.4 8.5 8.5 0 0 1-6.4 1.6 9.5 9.5 0 0 1-8.8.3 9 9 0 0 1-10.5.3z',CP2=CP.replace('M14 36','M14 30');
 const drop=(x,y,d)=>`<path class="drop" style="animation-delay:${d}s" d="M${x} ${y}l-2 5" ${st(W)}/>`;
 let MID=0;function MOON(){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14),p=(((Date.now()-ref)/864e5)%syn+syn)%syn/syn;
  const cx=22,cy=26,r=14,rx=(r*Math.abs(Math.cos(2*Math.PI*p))).toFixed(2),wax=p<.5,cres=p<.25||p>.75,full=Math.abs(p-.5)<.02,nw=p<.02||p>.98,id='mn'+(MID++);
